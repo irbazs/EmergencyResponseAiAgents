@@ -1,0 +1,575 @@
+{
+  "seed": 20,
+  "sim_minutes": 90,
+  "ambulance_speed_kmh": 40,
+  "deadlines_min": {
+    "red": 60,
+    "yellow": 120,
+    "green": 240
+  },
+  "hospitals": [
+    {
+      "id": "H1",
+      "name": "Massachusetts General Hospital",
+      "short": "MGH",
+      "lat": 42.3626,
+      "lon": -71.0697,
+      "er_beds": 8,
+      "beds_in_use": 5,
+      "specialties": [
+        "trauma",
+        "burns"
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Boston Medical Center",
+      "short": "BMC",
+      "lat": 42.3355,
+      "lon": -71.0731,
+      "er_beds": 10,
+      "beds_in_use": 3,
+      "specialties": [
+        "trauma"
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Brigham and Women's Hospital",
+      "short": "Brigham",
+      "lat": 42.3358,
+      "lon": -71.1069,
+      "er_beds": 8,
+      "beds_in_use": 2,
+      "specialties": [
+        "general"
+      ]
+    }
+  ],
+  "staff": [
+    {
+      "id": "H1-D1",
+      "hospital": "H1",
+      "role": "doctor",
+      "name": "Dr. Bullock",
+      "skill": "trauma surgery",
+      "max_patients": 2,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H1-D2",
+      "hospital": "H1",
+      "role": "doctor",
+      "name": "Dr. Parks",
+      "skill": "burn care",
+      "max_patients": 2,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H1-D3",
+      "hospital": "H1",
+      "role": "doctor",
+      "name": "Dr. Miranda",
+      "skill": "trauma surgery",
+      "max_patients": 2,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H1-N1",
+      "hospital": "H1",
+      "role": "nurse",
+      "name": "Rebecca Green",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H1-N2",
+      "hospital": "H1",
+      "role": "nurse",
+      "name": "Cynthia Stein",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H1-N3",
+      "hospital": "H1",
+      "role": "nurse",
+      "name": "Monica Berry",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H1-N4",
+      "hospital": "H1",
+      "role": "nurse",
+      "name": "Gary Jenkins",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H2-D1",
+      "hospital": "H2",
+      "role": "doctor",
+      "name": "Dr. Chaney",
+      "skill": "trauma surgery",
+      "max_patients": 2,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H2-D2",
+      "hospital": "H2",
+      "role": "doctor",
+      "name": "Dr. Garcia",
+      "skill": "trauma surgery",
+      "max_patients": 2,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H2-N1",
+      "hospital": "H2",
+      "role": "nurse",
+      "name": "Luis Dodson",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H2-N2",
+      "hospital": "H2",
+      "role": "nurse",
+      "name": "Shannon Clark",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H2-N3",
+      "hospital": "H2",
+      "role": "nurse",
+      "name": "Logan Kerr",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H2-N4",
+      "hospital": "H2",
+      "role": "nurse",
+      "name": "Matthew Simmons",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H2-N5",
+      "hospital": "H2",
+      "role": "nurse",
+      "name": "Courtney Shaffer",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H3-D1",
+      "hospital": "H3",
+      "role": "doctor",
+      "name": "Dr. Vasquez",
+      "skill": "emergency medicine",
+      "max_patients": 2,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H3-D2",
+      "hospital": "H3",
+      "role": "doctor",
+      "name": "Dr. Miller",
+      "skill": "emergency medicine",
+      "max_patients": 2,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H3-D3",
+      "hospital": "H3",
+      "role": "doctor",
+      "name": "Dr. Berry",
+      "skill": "emergency medicine",
+      "max_patients": 2,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H3-N1",
+      "hospital": "H3",
+      "role": "nurse",
+      "name": "Austin Davis",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H3-N2",
+      "hospital": "H3",
+      "role": "nurse",
+      "name": "James Steele",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H3-N3",
+      "hospital": "H3",
+      "role": "nurse",
+      "name": "Justin Vaughn",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    },
+    {
+      "id": "H3-N4",
+      "hospital": "H3",
+      "role": "nurse",
+      "name": "Frank Wilson",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 90
+    },
+    {
+      "id": "H3-N5",
+      "hospital": "H3",
+      "role": "nurse",
+      "name": "Andrew Thornton",
+      "skill": "emergency nursing",
+      "max_patients": 3,
+      "on_shift_until": 60
+    }
+  ],
+  "ambulances": [
+    {
+      "id": "AMB-1",
+      "station": "Back Bay",
+      "lat": 42.3503,
+      "lon": -71.081,
+      "capacity": 2,
+      "status": "free"
+    },
+    {
+      "id": "AMB-2",
+      "station": "Dorchester",
+      "lat": 42.3016,
+      "lon": -71.0676,
+      "capacity": 2,
+      "status": "free"
+    },
+    {
+      "id": "AMB-3",
+      "station": "South Boston",
+      "lat": 42.3381,
+      "lon": -71.0476,
+      "capacity": 2,
+      "status": "free"
+    },
+    {
+      "id": "AMB-4",
+      "station": "East Boston",
+      "lat": 42.3702,
+      "lon": -71.0389,
+      "capacity": 2,
+      "status": "free"
+    },
+    {
+      "id": "AMB-5",
+      "station": "Allston",
+      "lat": 42.3539,
+      "lon": -71.1337,
+      "capacity": 2,
+      "status": "free"
+    }
+  ],
+  "responder_teams": [
+    {
+      "id": "FIRE-1",
+      "type": "fire",
+      "base": "Back Bay",
+      "lat": 42.3503,
+      "lon": -71.081,
+      "status": "free"
+    },
+    {
+      "id": "FIRE-2",
+      "type": "fire",
+      "base": "East Boston",
+      "lat": 42.3702,
+      "lon": -71.0389,
+      "status": "free"
+    },
+    {
+      "id": "RESCUE-1",
+      "type": "rescue",
+      "base": "Dorchester",
+      "lat": 42.3016,
+      "lon": -71.0676,
+      "status": "free"
+    },
+    {
+      "id": "MED-1",
+      "type": "medical",
+      "base": "South Boston",
+      "lat": 42.3381,
+      "lon": -71.0476,
+      "status": "free"
+    }
+  ],
+  "incidents": [
+    {
+      "type": "Fall from scaffolding",
+      "neighborhood": "Fenway",
+      "lat": 42.35045,
+      "lon": -71.10191,
+      "arrival_min": 6,
+      "victims": [
+        "yellow",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "red"
+      ],
+      "num_victims": 6,
+      "time_sensitivity": "high",
+      "needs_specialty": "trauma",
+      "needs_team": "medical",
+      "traffic_factor": 1.22,
+      "planted_conflict": false,
+      "id": "INC-01"
+    },
+    {
+      "type": "Building fire",
+      "neighborhood": "Charlestown",
+      "lat": 42.37508,
+      "lon": -71.06174,
+      "arrival_min": 13,
+      "victims": [
+        "red",
+        "yellow",
+        "yellow",
+        "red",
+        "red",
+        "red"
+      ],
+      "num_victims": 6,
+      "time_sensitivity": "high",
+      "needs_specialty": "burns",
+      "needs_team": "fire",
+      "traffic_factor": 1.14,
+      "planted_conflict": false,
+      "id": "INC-02"
+    },
+    {
+      "type": "Building fire",
+      "neighborhood": "Charlestown",
+      "lat": 42.38176,
+      "lon": -71.06297,
+      "arrival_min": 18,
+      "victims": [
+        "yellow",
+        "yellow"
+      ],
+      "num_victims": 2,
+      "time_sensitivity": "medium",
+      "needs_specialty": "burns",
+      "needs_team": "fire",
+      "traffic_factor": 1.41,
+      "planted_conflict": false,
+      "id": "INC-03"
+    },
+    {
+      "type": "Bus accident",
+      "neighborhood": "Dorchester",
+      "lat": 42.30671,
+      "lon": -71.0733,
+      "arrival_min": 25,
+      "victims": [
+        "red",
+        "red",
+        "yellow",
+        "yellow",
+        "green"
+      ],
+      "num_victims": 5,
+      "time_sensitivity": "high",
+      "needs_specialty": "trauma",
+      "needs_team": "rescue",
+      "traffic_factor": 1.28,
+      "planted_conflict": true,
+      "id": "INC-04"
+    },
+    {
+      "type": "Building fire",
+      "neighborhood": "Charlestown",
+      "lat": 42.37979,
+      "lon": -71.05792,
+      "arrival_min": 25,
+      "victims": [
+        "red",
+        "red",
+        "red",
+        "yellow"
+      ],
+      "num_victims": 4,
+      "time_sensitivity": "high",
+      "needs_specialty": "burns",
+      "needs_team": "fire",
+      "traffic_factor": 1.16,
+      "planted_conflict": true,
+      "id": "INC-05"
+    },
+    {
+      "type": "Bus accident",
+      "neighborhood": "Charlestown",
+      "lat": 42.37513,
+      "lon": -71.06228,
+      "arrival_min": 28,
+      "victims": [
+        "red",
+        "green",
+        "yellow",
+        "yellow",
+        "yellow",
+        "red"
+      ],
+      "num_victims": 6,
+      "time_sensitivity": "high",
+      "needs_specialty": "trauma",
+      "needs_team": "rescue",
+      "traffic_factor": 1.29,
+      "planted_conflict": false,
+      "id": "INC-06"
+    },
+    {
+      "type": "Multi-car crash",
+      "neighborhood": "Allston",
+      "lat": 42.3578,
+      "lon": -71.1293,
+      "arrival_min": 31,
+      "victims": [
+        "green",
+        "green",
+        "yellow"
+      ],
+      "num_victims": 3,
+      "time_sensitivity": "medium",
+      "needs_specialty": "trauma",
+      "needs_team": "rescue",
+      "traffic_factor": 1.38,
+      "planted_conflict": false,
+      "id": "INC-07"
+    },
+    {
+      "type": "Bus accident",
+      "neighborhood": "Jamaica Plain",
+      "lat": 42.30824,
+      "lon": -71.11799,
+      "arrival_min": 32,
+      "victims": [
+        "green",
+        "red",
+        "red"
+      ],
+      "num_victims": 3,
+      "time_sensitivity": "high",
+      "needs_specialty": "trauma",
+      "needs_team": "rescue",
+      "traffic_factor": 1.31,
+      "planted_conflict": false,
+      "id": "INC-08"
+    },
+    {
+      "type": "Gas explosion",
+      "neighborhood": "Jamaica Plain",
+      "lat": 42.31008,
+      "lon": -71.11639,
+      "arrival_min": 33,
+      "victims": [
+        "red"
+      ],
+      "num_victims": 1,
+      "time_sensitivity": "high",
+      "needs_specialty": "burns",
+      "needs_team": "fire",
+      "traffic_factor": 1.5,
+      "planted_conflict": false,
+      "id": "INC-09"
+    },
+    {
+      "type": "Building fire",
+      "neighborhood": "Dorchester",
+      "lat": 42.29721,
+      "lon": -71.06517,
+      "arrival_min": 37,
+      "victims": [
+        "green",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "green",
+        "yellow"
+      ],
+      "num_victims": 7,
+      "time_sensitivity": "high",
+      "needs_specialty": "burns",
+      "needs_team": "fire",
+      "traffic_factor": 1.31,
+      "planted_conflict": false,
+      "id": "INC-10"
+    },
+    {
+      "type": "Multi-car crash",
+      "neighborhood": "Dorchester",
+      "lat": 42.29746,
+      "lon": -71.06802,
+      "arrival_min": 48,
+      "victims": [
+        "red",
+        "yellow",
+        "yellow",
+        "yellow",
+        "green",
+        "green",
+        "yellow",
+        "red"
+      ],
+      "num_victims": 8,
+      "time_sensitivity": "high",
+      "needs_specialty": "trauma",
+      "needs_team": "rescue",
+      "traffic_factor": 1.08,
+      "planted_conflict": false,
+      "id": "INC-11"
+    },
+    {
+      "type": "Fall from scaffolding",
+      "neighborhood": "Allston",
+      "lat": 42.35754,
+      "lon": -71.13344,
+      "arrival_min": 54,
+      "victims": [
+        "red",
+        "yellow",
+        "red",
+        "red",
+        "yellow"
+      ],
+      "num_victims": 5,
+      "time_sensitivity": "high",
+      "needs_specialty": "trauma",
+      "needs_team": "medical",
+      "traffic_factor": 1.34,
+      "planted_conflict": false,
+      "id": "INC-12"
+    }
+  ]
+}

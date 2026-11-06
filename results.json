@@ -1,0 +1,4134 @@
+{
+  "seed": 20,
+  "model": "gpt-5-mini",
+  "scenario": {
+    "seed": 20,
+    "sim_minutes": 90,
+    "ambulance_speed_kmh": 40,
+    "deadlines_min": {
+      "red": 60,
+      "yellow": 120,
+      "green": 240
+    },
+    "hospitals": [
+      {
+        "id": "H1",
+        "name": "Massachusetts General Hospital",
+        "short": "MGH",
+        "lat": 42.3626,
+        "lon": -71.0697,
+        "er_beds": 8,
+        "beds_in_use": 5,
+        "specialties": [
+          "trauma",
+          "burns"
+        ]
+      },
+      {
+        "id": "H2",
+        "name": "Boston Medical Center",
+        "short": "BMC",
+        "lat": 42.3355,
+        "lon": -71.0731,
+        "er_beds": 10,
+        "beds_in_use": 3,
+        "specialties": [
+          "trauma"
+        ]
+      },
+      {
+        "id": "H3",
+        "name": "Brigham and Women's Hospital",
+        "short": "Brigham",
+        "lat": 42.3358,
+        "lon": -71.1069,
+        "er_beds": 8,
+        "beds_in_use": 2,
+        "specialties": [
+          "general"
+        ]
+      }
+    ],
+    "staff": [
+      {
+        "id": "H1-D1",
+        "hospital": "H1",
+        "role": "doctor",
+        "name": "Dr. Bullock",
+        "skill": "trauma surgery",
+        "max_patients": 2,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H1-D2",
+        "hospital": "H1",
+        "role": "doctor",
+        "name": "Dr. Parks",
+        "skill": "burn care",
+        "max_patients": 2,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H1-D3",
+        "hospital": "H1",
+        "role": "doctor",
+        "name": "Dr. Miranda",
+        "skill": "trauma surgery",
+        "max_patients": 2,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H1-N1",
+        "hospital": "H1",
+        "role": "nurse",
+        "name": "Rebecca Green",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H1-N2",
+        "hospital": "H1",
+        "role": "nurse",
+        "name": "Cynthia Stein",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H1-N3",
+        "hospital": "H1",
+        "role": "nurse",
+        "name": "Monica Berry",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H1-N4",
+        "hospital": "H1",
+        "role": "nurse",
+        "name": "Gary Jenkins",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H2-D1",
+        "hospital": "H2",
+        "role": "doctor",
+        "name": "Dr. Chaney",
+        "skill": "trauma surgery",
+        "max_patients": 2,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H2-D2",
+        "hospital": "H2",
+        "role": "doctor",
+        "name": "Dr. Garcia",
+        "skill": "trauma surgery",
+        "max_patients": 2,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H2-N1",
+        "hospital": "H2",
+        "role": "nurse",
+        "name": "Luis Dodson",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H2-N2",
+        "hospital": "H2",
+        "role": "nurse",
+        "name": "Shannon Clark",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H2-N3",
+        "hospital": "H2",
+        "role": "nurse",
+        "name": "Logan Kerr",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H2-N4",
+        "hospital": "H2",
+        "role": "nurse",
+        "name": "Matthew Simmons",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H2-N5",
+        "hospital": "H2",
+        "role": "nurse",
+        "name": "Courtney Shaffer",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H3-D1",
+        "hospital": "H3",
+        "role": "doctor",
+        "name": "Dr. Vasquez",
+        "skill": "emergency medicine",
+        "max_patients": 2,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H3-D2",
+        "hospital": "H3",
+        "role": "doctor",
+        "name": "Dr. Miller",
+        "skill": "emergency medicine",
+        "max_patients": 2,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H3-D3",
+        "hospital": "H3",
+        "role": "doctor",
+        "name": "Dr. Berry",
+        "skill": "emergency medicine",
+        "max_patients": 2,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H3-N1",
+        "hospital": "H3",
+        "role": "nurse",
+        "name": "Austin Davis",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H3-N2",
+        "hospital": "H3",
+        "role": "nurse",
+        "name": "James Steele",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H3-N3",
+        "hospital": "H3",
+        "role": "nurse",
+        "name": "Justin Vaughn",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      },
+      {
+        "id": "H3-N4",
+        "hospital": "H3",
+        "role": "nurse",
+        "name": "Frank Wilson",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 90
+      },
+      {
+        "id": "H3-N5",
+        "hospital": "H3",
+        "role": "nurse",
+        "name": "Andrew Thornton",
+        "skill": "emergency nursing",
+        "max_patients": 3,
+        "on_shift_until": 60
+      }
+    ],
+    "ambulances": [
+      {
+        "id": "AMB-1",
+        "station": "Back Bay",
+        "lat": 42.3503,
+        "lon": -71.081,
+        "capacity": 2,
+        "status": "free"
+      },
+      {
+        "id": "AMB-2",
+        "station": "Dorchester",
+        "lat": 42.3016,
+        "lon": -71.0676,
+        "capacity": 2,
+        "status": "free"
+      },
+      {
+        "id": "AMB-3",
+        "station": "South Boston",
+        "lat": 42.3381,
+        "lon": -71.0476,
+        "capacity": 2,
+        "status": "free"
+      },
+      {
+        "id": "AMB-4",
+        "station": "East Boston",
+        "lat": 42.3702,
+        "lon": -71.0389,
+        "capacity": 2,
+        "status": "free"
+      },
+      {
+        "id": "AMB-5",
+        "station": "Allston",
+        "lat": 42.3539,
+        "lon": -71.1337,
+        "capacity": 2,
+        "status": "free"
+      }
+    ],
+    "responder_teams": [
+      {
+        "id": "FIRE-1",
+        "type": "fire",
+        "base": "Back Bay",
+        "lat": 42.3503,
+        "lon": -71.081,
+        "status": "free"
+      },
+      {
+        "id": "FIRE-2",
+        "type": "fire",
+        "base": "East Boston",
+        "lat": 42.3702,
+        "lon": -71.0389,
+        "status": "free"
+      },
+      {
+        "id": "RESCUE-1",
+        "type": "rescue",
+        "base": "Dorchester",
+        "lat": 42.3016,
+        "lon": -71.0676,
+        "status": "free"
+      },
+      {
+        "id": "MED-1",
+        "type": "medical",
+        "base": "South Boston",
+        "lat": 42.3381,
+        "lon": -71.0476,
+        "status": "free"
+      }
+    ],
+    "incidents": [
+      {
+        "type": "Fall from scaffolding",
+        "neighborhood": "Fenway",
+        "lat": 42.35045,
+        "lon": -71.10191,
+        "arrival_min": 6,
+        "victims": [
+          "yellow",
+          "red",
+          "yellow",
+          "red",
+          "yellow",
+          "red"
+        ],
+        "num_victims": 6,
+        "time_sensitivity": "high",
+        "needs_specialty": "trauma",
+        "needs_team": "medical",
+        "traffic_factor": 1.22,
+        "planted_conflict": false,
+        "id": "INC-01"
+      },
+      {
+        "type": "Building fire",
+        "neighborhood": "Charlestown",
+        "lat": 42.37508,
+        "lon": -71.06174,
+        "arrival_min": 13,
+        "victims": [
+          "red",
+          "yellow",
+          "yellow",
+          "red",
+          "red",
+          "red"
+        ],
+        "num_victims": 6,
+        "time_sensitivity": "high",
+        "needs_specialty": "burns",
+        "needs_team": "fire",
+        "traffic_factor": 1.14,
+        "planted_conflict": false,
+        "id": "INC-02"
+      },
+      {
+        "type": "Building fire",
+        "neighborhood": "Charlestown",
+        "lat": 42.38176,
+        "lon": -71.06297,
+        "arrival_min": 18,
+        "victims": [
+          "yellow",
+          "yellow"
+        ],
+        "num_victims": 2,
+        "time_sensitivity": "medium",
+        "needs_specialty": "burns",
+        "needs_team": "fire",
+        "traffic_factor": 1.41,
+        "planted_conflict": false,
+        "id": "INC-03"
+      },
+      {
+        "type": "Bus accident",
+        "neighborhood": "Dorchester",
+        "lat": 42.30671,
+        "lon": -71.0733,
+        "arrival_min": 25,
+        "victims": [
+          "red",
+          "red",
+          "yellow",
+          "yellow",
+          "green"
+        ],
+        "num_victims": 5,
+        "time_sensitivity": "high",
+        "needs_specialty": "trauma",
+        "needs_team": "rescue",
+        "traffic_factor": 1.28,
+        "planted_conflict": true,
+        "id": "INC-04"
+      },
+      {
+        "type": "Building fire",
+        "neighborhood": "Charlestown",
+        "lat": 42.37979,
+        "lon": -71.05792,
+        "arrival_min": 25,
+        "victims": [
+          "red",
+          "red",
+          "red",
+          "yellow"
+        ],
+        "num_victims": 4,
+        "time_sensitivity": "high",
+        "needs_specialty": "burns",
+        "needs_team": "fire",
+        "traffic_factor": 1.16,
+        "planted_conflict": true,
+        "id": "INC-05"
+      },
+      {
+        "type": "Bus accident",
+        "neighborhood": "Charlestown",
+        "lat": 42.37513,
+        "lon": -71.06228,
+        "arrival_min": 28,
+        "victims": [
+          "red",
+          "green",
+          "yellow",
+          "yellow",
+          "yellow",
+          "red"
+        ],
+        "num_victims": 6,
+        "time_sensitivity": "high",
+        "needs_specialty": "trauma",
+        "needs_team": "rescue",
+        "traffic_factor": 1.29,
+        "planted_conflict": false,
+        "id": "INC-06"
+      },
+      {
+        "type": "Multi-car crash",
+        "neighborhood": "Allston",
+        "lat": 42.3578,
+        "lon": -71.1293,
+        "arrival_min": 31,
+        "victims": [
+          "green",
+          "green",
+          "yellow"
+        ],
+        "num_victims": 3,
+        "time_sensitivity": "medium",
+        "needs_specialty": "trauma",
+        "needs_team": "rescue",
+        "traffic_factor": 1.38,
+        "planted_conflict": false,
+        "id": "INC-07"
+      },
+      {
+        "type": "Bus accident",
+        "neighborhood": "Jamaica Plain",
+        "lat": 42.30824,
+        "lon": -71.11799,
+        "arrival_min": 32,
+        "victims": [
+          "green",
+          "red",
+          "red"
+        ],
+        "num_victims": 3,
+        "time_sensitivity": "high",
+        "needs_specialty": "trauma",
+        "needs_team": "rescue",
+        "traffic_factor": 1.31,
+        "planted_conflict": false,
+        "id": "INC-08"
+      },
+      {
+        "type": "Gas explosion",
+        "neighborhood": "Jamaica Plain",
+        "lat": 42.31008,
+        "lon": -71.11639,
+        "arrival_min": 33,
+        "victims": [
+          "red"
+        ],
+        "num_victims": 1,
+        "time_sensitivity": "high",
+        "needs_specialty": "burns",
+        "needs_team": "fire",
+        "traffic_factor": 1.5,
+        "planted_conflict": false,
+        "id": "INC-09"
+      },
+      {
+        "type": "Building fire",
+        "neighborhood": "Dorchester",
+        "lat": 42.29721,
+        "lon": -71.06517,
+        "arrival_min": 37,
+        "victims": [
+          "green",
+          "red",
+          "yellow",
+          "red",
+          "yellow",
+          "green",
+          "yellow"
+        ],
+        "num_victims": 7,
+        "time_sensitivity": "high",
+        "needs_specialty": "burns",
+        "needs_team": "fire",
+        "traffic_factor": 1.31,
+        "planted_conflict": false,
+        "id": "INC-10"
+      },
+      {
+        "type": "Multi-car crash",
+        "neighborhood": "Dorchester",
+        "lat": 42.29746,
+        "lon": -71.06802,
+        "arrival_min": 48,
+        "victims": [
+          "red",
+          "yellow",
+          "yellow",
+          "yellow",
+          "green",
+          "green",
+          "yellow",
+          "red"
+        ],
+        "num_victims": 8,
+        "time_sensitivity": "high",
+        "needs_specialty": "trauma",
+        "needs_team": "rescue",
+        "traffic_factor": 1.08,
+        "planted_conflict": false,
+        "id": "INC-11"
+      },
+      {
+        "type": "Fall from scaffolding",
+        "neighborhood": "Allston",
+        "lat": 42.35754,
+        "lon": -71.13344,
+        "arrival_min": 54,
+        "victims": [
+          "red",
+          "yellow",
+          "red",
+          "red",
+          "yellow"
+        ],
+        "num_victims": 5,
+        "time_sensitivity": "high",
+        "needs_specialty": "trauma",
+        "needs_team": "medical",
+        "traffic_factor": 1.34,
+        "planted_conflict": false,
+        "id": "INC-12"
+      }
+    ]
+  },
+  "metrics": {
+    "Baseline": {
+      "avg_response_min": 20.3,
+      "incidents_never_reached": 1,
+      "victims_served": 34,
+      "victims_total": 56,
+      "critical_saved_in_time": 16,
+      "critical_total": 24,
+      "unserved_critical": 8,
+      "er_overflow": 0,
+      "diversions": 8,
+      "specialty_match_pct": 53.3,
+      "ambulance_utilization_pct": 91.3
+    },
+    "Agents V1 (basic)": {
+      "avg_response_min": 11.8,
+      "incidents_never_reached": 1,
+      "victims_served": 32,
+      "victims_total": 56,
+      "critical_saved_in_time": 21,
+      "critical_total": 24,
+      "unserved_critical": 3,
+      "er_overflow": 7,
+      "diversions": 0,
+      "specialty_match_pct": 52.0,
+      "ambulance_utilization_pct": 78.4,
+      "conflicts_negotiated": 65,
+      "contested_rounds": 20,
+      "agent_fallbacks": 0,
+      "invalid_proposals": 0
+    },
+    "Agents V2 (shift planning)": {
+      "avg_response_min": 15.1,
+      "incidents_never_reached": 0,
+      "victims_served": 32,
+      "victims_total": 56,
+      "critical_saved_in_time": 21,
+      "critical_total": 24,
+      "unserved_critical": 3,
+      "er_overflow": 7,
+      "diversions": null,
+      "specialty_match_pct": 50.0,
+      "ambulance_utilization_pct": 78.7,
+      "conflicts_negotiated": 66,
+      "contested_rounds": 29,
+      "agent_fallbacks": 0,
+      "invalid_proposals": 0
+    },
+    "Agents V3 (staff sharing)": {
+      "avg_response_min": 14.0,
+      "incidents_never_reached": 0,
+      "victims_served": 33,
+      "victims_total": 56,
+      "critical_saved_in_time": 23,
+      "critical_total": 24,
+      "unserved_critical": 1,
+      "er_overflow": 7,
+      "diversions": 0,
+      "specialty_match_pct": 42.3,
+      "ambulance_utilization_pct": 86.4,
+      "conflicts_negotiated": 36,
+      "contested_rounds": 28,
+      "staff_transfers": 2,
+      "agent_fallbacks": 0,
+      "invalid_proposals": 1
+    }
+  },
+  "baseline_log": [
+    {
+      "min": 6,
+      "event": "incident_reported",
+      "incident": "INC-01",
+      "type": "Fall from scaffolding",
+      "victims": [
+        "yellow",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "min": 6,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "MED-1",
+      "incident": "INC-01",
+      "eta": 14.5
+    },
+    {
+      "min": 6,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-1",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V1",
+        "INC-01-V2"
+      ],
+      "hospital": "H3",
+      "eta_scene": 9.1,
+      "eta_hospital": 18.2
+    },
+    {
+      "min": 6,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-5",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V3",
+        "INC-01-V4"
+      ],
+      "hospital": "H3",
+      "eta_scene": 10.8,
+      "eta_hospital": 19.9
+    },
+    {
+      "min": 6,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-3",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V5",
+        "INC-01-V6"
+      ],
+      "hospital": "H3",
+      "eta_scene": 14.5,
+      "eta_hospital": 23.6
+    },
+    {
+      "min": 10,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-01"
+    },
+    {
+      "min": 11,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-01"
+    },
+    {
+      "min": 13,
+      "event": "incident_reported",
+      "incident": "INC-02",
+      "type": "Building fire",
+      "victims": [
+        "red",
+        "yellow",
+        "yellow",
+        "red",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "min": 13,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "FIRE-2",
+      "incident": "INC-02",
+      "eta": 16.3
+    },
+    {
+      "min": 13,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-4",
+      "incident": "INC-02",
+      "victims": [
+        "INC-02-V1",
+        "INC-02-V2"
+      ],
+      "hospital": "H1",
+      "eta_scene": 16.3,
+      "eta_hospital": 24.9
+    },
+    {
+      "min": 13,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-2",
+      "incident": "INC-02",
+      "victims": [
+        "INC-02-V3",
+        "INC-02-V4"
+      ],
+      "hospital": "H1",
+      "eta_scene": 27.0,
+      "eta_hospital": 35.6
+    },
+    {
+      "min": 15,
+      "event": "team_on_scene",
+      "team": "MED-1",
+      "incident": "INC-01",
+      "greens_treated": 0
+    },
+    {
+      "min": 15,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-01"
+    },
+    {
+      "min": 17,
+      "event": "team_on_scene",
+      "team": "FIRE-2",
+      "incident": "INC-02",
+      "greens_treated": 0
+    },
+    {
+      "min": 17,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-4",
+      "incident": "INC-02"
+    },
+    {
+      "min": 18,
+      "event": "incident_reported",
+      "incident": "INC-03",
+      "type": "Building fire",
+      "victims": [
+        "yellow",
+        "yellow"
+      ]
+    },
+    {
+      "min": 18,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "FIRE-1",
+      "incident": "INC-03",
+      "eta": 26.0
+    },
+    {
+      "min": 19,
+      "event": "patient_admitted",
+      "victim": "INC-01-V1",
+      "triage": "yellow",
+      "hospital": "H3"
+    },
+    {
+      "min": 19,
+      "event": "patient_admitted",
+      "victim": "INC-01-V2",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 20,
+      "event": "patient_admitted",
+      "victim": "INC-01-V3",
+      "triage": "yellow",
+      "hospital": "H3"
+    },
+    {
+      "min": 20,
+      "event": "patient_admitted",
+      "victim": "INC-01-V4",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 24,
+      "event": "patient_admitted",
+      "victim": "INC-01-V5",
+      "triage": "yellow",
+      "hospital": "H3"
+    },
+    {
+      "min": 24,
+      "event": "patient_admitted",
+      "victim": "INC-01-V6",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 24,
+      "event": "ambulance_free",
+      "amb": "AMB-1"
+    },
+    {
+      "min": 24,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-1",
+      "incident": "INC-02",
+      "victims": [
+        "INC-02-V5",
+        "INC-02-V6"
+      ],
+      "hospital": "H1",
+      "eta_scene": 33.8,
+      "eta_hospital": 39.4
+    },
+    {
+      "min": 25,
+      "event": "incident_reported",
+      "incident": "INC-04",
+      "type": "Bus accident",
+      "victims": [
+        "red",
+        "red",
+        "yellow",
+        "yellow",
+        "green"
+      ]
+    },
+    {
+      "min": 25,
+      "event": "incident_reported",
+      "incident": "INC-05",
+      "type": "Building fire",
+      "victims": [
+        "red",
+        "red",
+        "red",
+        "yellow"
+      ]
+    },
+    {
+      "min": 25,
+      "event": "patient_admitted",
+      "victim": "INC-02-V1",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 25,
+      "event": "patient_admitted",
+      "victim": "INC-02-V2",
+      "triage": "yellow",
+      "hospital": "H1"
+    },
+    {
+      "min": 25,
+      "event": "ambulance_free",
+      "amb": "AMB-5"
+    },
+    {
+      "min": 25,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-5",
+      "incident": "INC-03",
+      "victims": [
+        "INC-03-V1",
+        "INC-03-V2"
+      ],
+      "hospital": "H1",
+      "eta_scene": 38.2,
+      "eta_hospital": 48.9
+    },
+    {
+      "min": 25,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "RESCUE-1",
+      "incident": "INC-04",
+      "eta": 26.4
+    },
+    {
+      "min": 26,
+      "event": "team_on_scene",
+      "team": "FIRE-1",
+      "incident": "INC-03",
+      "greens_treated": 0
+    },
+    {
+      "min": 27,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-2",
+      "incident": "INC-02"
+    },
+    {
+      "min": 27,
+      "event": "team_on_scene",
+      "team": "RESCUE-1",
+      "incident": "INC-04",
+      "greens_treated": 1
+    },
+    {
+      "min": 28,
+      "event": "incident_reported",
+      "incident": "INC-06",
+      "type": "Bus accident",
+      "victims": [
+        "red",
+        "green",
+        "yellow",
+        "yellow",
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "min": 29,
+      "event": "ambulance_free",
+      "amb": "AMB-3"
+    },
+    {
+      "min": 29,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-3",
+      "incident": "INC-04",
+      "victims": [
+        "INC-04-V1",
+        "INC-04-V2"
+      ],
+      "hospital": "H2",
+      "eta_scene": 37.2,
+      "eta_hospital": 46.3
+    },
+    {
+      "min": 30,
+      "event": "ambulance_free",
+      "amb": "AMB-4"
+    },
+    {
+      "min": 30,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-4",
+      "incident": "INC-04",
+      "victims": [
+        "INC-04-V3",
+        "INC-04-V4"
+      ],
+      "hospital": "H2",
+      "eta_scene": 41.9,
+      "eta_hospital": 51.0
+    },
+    {
+      "min": 31,
+      "event": "incident_reported",
+      "incident": "INC-07",
+      "type": "Multi-car crash",
+      "victims": [
+        "green",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "min": 32,
+      "event": "incident_reported",
+      "incident": "INC-08",
+      "type": "Bus accident",
+      "victims": [
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "min": 33,
+      "event": "incident_reported",
+      "incident": "INC-09",
+      "type": "Gas explosion",
+      "victims": [
+        "red"
+      ]
+    },
+    {
+      "min": 34,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-02"
+    },
+    {
+      "min": 36,
+      "event": "patient_admitted",
+      "victim": "INC-02-V3",
+      "triage": "yellow",
+      "hospital": "H1"
+    },
+    {
+      "min": 36,
+      "event": "patient_admitted",
+      "victim": "INC-02-V4",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 37,
+      "event": "incident_reported",
+      "incident": "INC-10",
+      "type": "Building fire",
+      "victims": [
+        "green",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "min": 37,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "FIRE-2",
+      "incident": "INC-05",
+      "eta": 38.1
+    },
+    {
+      "min": 38,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-04"
+    },
+    {
+      "min": 39,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-03"
+    },
+    {
+      "min": 39,
+      "event": "team_on_scene",
+      "team": "FIRE-2",
+      "incident": "INC-05",
+      "greens_treated": 0
+    },
+    {
+      "min": 40,
+      "event": "patient_admitted",
+      "victim": "INC-02-V5",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 40,
+      "event": "patient_admitted",
+      "victim": "INC-02-V6",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 41,
+      "event": "ambulance_free",
+      "amb": "AMB-2"
+    },
+    {
+      "min": 41,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-2",
+      "incident": "INC-05",
+      "victims": [
+        "INC-05-V1",
+        "INC-05-V2"
+      ],
+      "hospital": "H1",
+      "eta_scene": 44.7,
+      "eta_hospital": 51.4
+    },
+    {
+      "min": 42,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-4",
+      "incident": "INC-04"
+    },
+    {
+      "min": 45,
+      "event": "ambulance_free",
+      "amb": "AMB-1"
+    },
+    {
+      "min": 45,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-2",
+      "incident": "INC-05"
+    },
+    {
+      "min": 45,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-1",
+      "incident": "INC-05",
+      "victims": [
+        "INC-05-V3",
+        "INC-05-V4"
+      ],
+      "hospital": "H1",
+      "eta_scene": 48.7,
+      "eta_hospital": 55.4
+    },
+    {
+      "min": 46,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "FIRE-1",
+      "incident": "INC-09",
+      "eta": 66.5
+    },
+    {
+      "min": 47,
+      "event": "patient_admitted",
+      "victim": "INC-04-V1",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 47,
+      "event": "patient_admitted",
+      "victim": "INC-04-V2",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 47,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "RESCUE-1",
+      "incident": "INC-06",
+      "eta": 61.8
+    },
+    {
+      "min": 48,
+      "event": "incident_reported",
+      "incident": "INC-11",
+      "type": "Multi-car crash",
+      "victims": [
+        "red",
+        "yellow",
+        "yellow",
+        "yellow",
+        "green",
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "min": 49,
+      "event": "patient_admitted",
+      "victim": "INC-03-V1",
+      "triage": "yellow",
+      "hospital": "H1"
+    },
+    {
+      "min": 49,
+      "event": "patient_admitted",
+      "victim": "INC-03-V2",
+      "triage": "yellow",
+      "hospital": "H1"
+    },
+    {
+      "min": 49,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-05"
+    },
+    {
+      "min": 51,
+      "event": "patient_admitted",
+      "victim": "INC-04-V3",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 51,
+      "event": "patient_admitted",
+      "victim": "INC-04-V4",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 52,
+      "event": "ambulance_diverted",
+      "victim": "INC-05-V1",
+      "from_hospital": "H1",
+      "to_hospital": "H2"
+    },
+    {
+      "min": 52,
+      "event": "ambulance_diverted",
+      "victim": "INC-05-V2",
+      "from_hospital": "H1",
+      "to_hospital": "H2"
+    },
+    {
+      "min": 52,
+      "event": "ambulance_free",
+      "amb": "AMB-3"
+    },
+    {
+      "min": 52,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-3",
+      "incident": "INC-06",
+      "victims": [
+        "INC-06-V1",
+        "INC-06-V3"
+      ],
+      "hospital": "H1",
+      "eta_scene": 60.7,
+      "eta_hospital": 69.6
+    },
+    {
+      "min": 54,
+      "event": "incident_reported",
+      "incident": "INC-12",
+      "type": "Fall from scaffolding",
+      "victims": [
+        "red",
+        "yellow",
+        "red",
+        "red",
+        "yellow"
+      ]
+    },
+    {
+      "min": 54,
+      "event": "ambulance_free",
+      "amb": "AMB-5"
+    },
+    {
+      "min": 54,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-5",
+      "incident": "INC-06",
+      "victims": [
+        "INC-06-V4",
+        "INC-06-V5"
+      ],
+      "hospital": "H1",
+      "eta_scene": 56.9,
+      "eta_hospital": 65.8
+    },
+    {
+      "min": 54,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "MED-1",
+      "incident": "INC-12",
+      "eta": 59.4
+    },
+    {
+      "min": 56,
+      "event": "patient_admitted",
+      "victim": "INC-05-V3",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 56,
+      "event": "ambulance_diverted",
+      "victim": "INC-05-V4",
+      "from_hospital": "H1",
+      "to_hospital": "H2"
+    },
+    {
+      "min": 56,
+      "event": "ambulance_free",
+      "amb": "AMB-4"
+    },
+    {
+      "min": 56,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-4",
+      "incident": "INC-06",
+      "victims": [
+        "INC-06-V6"
+      ],
+      "hospital": "H1",
+      "eta_scene": 64.7,
+      "eta_hospital": 73.6
+    },
+    {
+      "min": 57,
+      "event": "patient_admitted",
+      "victim": "INC-05-V1",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 57,
+      "event": "patient_admitted",
+      "victim": "INC-05-V2",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 57,
+      "event": "ambulance_free",
+      "amb": "AMB-2"
+    },
+    {
+      "min": 57,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-06"
+    },
+    {
+      "min": 57,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-2",
+      "incident": "INC-07",
+      "victims": [
+        "INC-07-V3"
+      ],
+      "hospital": "H3",
+      "eta_scene": 67.2,
+      "eta_hospital": 79.5
+    },
+    {
+      "min": 59,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "FIRE-2",
+      "incident": "INC-10",
+      "eta": 77.1
+    },
+    {
+      "min": 60,
+      "event": "team_on_scene",
+      "team": "MED-1",
+      "incident": "INC-12",
+      "greens_treated": 0
+    },
+    {
+      "min": 61,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-06"
+    },
+    {
+      "min": 61,
+      "event": "patient_admitted",
+      "victim": "INC-05-V4",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 61,
+      "event": "ambulance_free",
+      "amb": "AMB-1"
+    },
+    {
+      "min": 61,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-1",
+      "incident": "INC-08",
+      "victims": [
+        "INC-08-V2",
+        "INC-08-V3"
+      ],
+      "hospital": "H3",
+      "eta_scene": 75.2,
+      "eta_hospital": 87.5
+    },
+    {
+      "min": 62,
+      "event": "team_on_scene",
+      "team": "RESCUE-1",
+      "incident": "INC-06",
+      "greens_treated": 1
+    },
+    {
+      "min": 65,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-4",
+      "incident": "INC-06"
+    },
+    {
+      "min": 66,
+      "event": "ambulance_diverted",
+      "victim": "INC-06-V4",
+      "from_hospital": "H1",
+      "to_hospital": "H2"
+    },
+    {
+      "min": 66,
+      "event": "ambulance_diverted",
+      "victim": "INC-06-V5",
+      "from_hospital": "H1",
+      "to_hospital": "H2"
+    },
+    {
+      "min": 67,
+      "event": "team_on_scene",
+      "team": "FIRE-1",
+      "incident": "INC-09",
+      "greens_treated": 0
+    },
+    {
+      "min": 68,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-2",
+      "incident": "INC-07"
+    },
+    {
+      "min": 70,
+      "event": "ambulance_diverted",
+      "victim": "INC-06-V1",
+      "from_hospital": "H1",
+      "to_hospital": "H3"
+    },
+    {
+      "min": 70,
+      "event": "ambulance_diverted",
+      "victim": "INC-06-V3",
+      "from_hospital": "H1",
+      "to_hospital": "H2"
+    },
+    {
+      "min": 71,
+      "event": "patient_admitted",
+      "victim": "INC-06-V4",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 71,
+      "event": "patient_admitted",
+      "victim": "INC-06-V5",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 71,
+      "event": "ambulance_free",
+      "amb": "AMB-5"
+    },
+    {
+      "min": 71,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-5",
+      "incident": "INC-09",
+      "victims": [
+        "INC-09-V1"
+      ],
+      "hospital": "H3",
+      "eta_scene": 86.7,
+      "eta_hospital": 96.4
+    },
+    {
+      "min": 74,
+      "event": "ambulance_diverted",
+      "victim": "INC-06-V6",
+      "from_hospital": "H1",
+      "to_hospital": "H3"
+    },
+    {
+      "min": 75,
+      "event": "patient_admitted",
+      "victim": "INC-06-V3",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 75,
+      "event": "ambulance_free",
+      "amb": "AMB-3"
+    },
+    {
+      "min": 75,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-3",
+      "incident": "INC-10",
+      "victims": [
+        "INC-10-V2",
+        "INC-10-V3"
+      ],
+      "hospital": "H2",
+      "eta_scene": 89.3,
+      "eta_hospital": 103.8
+    },
+    {
+      "min": 76,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-08"
+    },
+    {
+      "min": 77,
+      "event": "patient_admitted",
+      "victim": "INC-06-V1",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 78,
+      "event": "team_on_scene",
+      "team": "FIRE-2",
+      "incident": "INC-10",
+      "greens_treated": 2
+    },
+    {
+      "min": 79,
+      "event": "ambulance_free",
+      "amb": "AMB-4"
+    },
+    {
+      "min": 79,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-4",
+      "incident": "INC-10",
+      "victims": [
+        "INC-10-V4",
+        "INC-10-V5"
+      ],
+      "hospital": "H2",
+      "eta_scene": 93.3,
+      "eta_hospital": 104.8
+    },
+    {
+      "min": 80,
+      "event": "patient_admitted",
+      "victim": "INC-07-V3",
+      "triage": "yellow",
+      "hospital": "H3"
+    },
+    {
+      "min": 81,
+      "event": "patient_admitted",
+      "victim": "INC-06-V6",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 82,
+      "event": "team_dispatched",
+      "by": "baseline",
+      "team": "RESCUE-1",
+      "incident": "INC-07",
+      "eta": 94.1
+    },
+    {
+      "min": 85,
+      "event": "ambulance_free",
+      "amb": "AMB-2"
+    },
+    {
+      "min": 85,
+      "event": "ambulance_dispatched",
+      "by": "baseline",
+      "amb": "AMB-2",
+      "incident": "INC-10",
+      "victims": [
+        "INC-10-V7"
+      ],
+      "hospital": "H2",
+      "eta_scene": 95.8,
+      "eta_hospital": 107.3
+    },
+    {
+      "min": 87,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-09"
+    },
+    {
+      "min": 88,
+      "event": "patient_admitted",
+      "victim": "INC-08-V2",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 88,
+      "event": "patient_admitted",
+      "victim": "INC-08-V3",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 90,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-10"
+    }
+  ],
+  "agent_log": [
+    {
+      "min": 6,
+      "event": "incident_reported",
+      "incident": "INC-01",
+      "type": "Fall from scaffolding",
+      "victims": [
+        "yellow",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "min": 6,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "MED-1",
+      "incident": "INC-01",
+      "eta": 14.5
+    },
+    {
+      "min": 6,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-1",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V2",
+        "INC-01-V4"
+      ],
+      "hospital": "H2",
+      "eta_scene": 9.1,
+      "eta_hospital": 20.4
+    },
+    {
+      "min": 6,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-5",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V6"
+      ],
+      "hospital": "H2",
+      "eta_scene": 10.8,
+      "eta_hospital": 22.1
+    },
+    {
+      "min": 7,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-3",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V1",
+        "INC-01-V3"
+      ],
+      "hospital": "H2",
+      "eta_scene": 15.5,
+      "eta_hospital": 26.8
+    },
+    {
+      "min": 10,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-01"
+    },
+    {
+      "min": 11,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-01"
+    },
+    {
+      "min": 13,
+      "event": "incident_reported",
+      "incident": "INC-02",
+      "type": "Building fire",
+      "victims": [
+        "red",
+        "yellow",
+        "yellow",
+        "red",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "min": 13,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "FIRE-2",
+      "incident": "INC-02",
+      "eta": 16.3
+    },
+    {
+      "min": 13,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-4",
+      "incident": "INC-02",
+      "victims": [
+        "INC-02-V1",
+        "INC-02-V4"
+      ],
+      "hospital": "H1",
+      "eta_scene": 16.3,
+      "eta_hospital": 24.9
+    },
+    {
+      "min": 13,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-2",
+      "incident": "INC-02",
+      "victims": [
+        "INC-02-V5",
+        "INC-02-V6"
+      ],
+      "hospital": "H3",
+      "eta_scene": 27.0,
+      "eta_hospital": 42.8
+    },
+    {
+      "min": 15,
+      "event": "team_on_scene",
+      "team": "MED-1",
+      "incident": "INC-01",
+      "greens_treated": 0
+    },
+    {
+      "min": 16,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-01"
+    },
+    {
+      "min": 17,
+      "event": "team_on_scene",
+      "team": "FIRE-2",
+      "incident": "INC-02",
+      "greens_treated": 0
+    },
+    {
+      "min": 17,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-4",
+      "incident": "INC-02"
+    },
+    {
+      "min": 18,
+      "event": "incident_reported",
+      "incident": "INC-03",
+      "type": "Building fire",
+      "victims": [
+        "yellow",
+        "yellow"
+      ]
+    },
+    {
+      "min": 18,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "FIRE-1",
+      "incident": "INC-03",
+      "eta": 26.0
+    },
+    {
+      "min": 21,
+      "event": "patient_admitted",
+      "victim": "INC-01-V2",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 21,
+      "event": "patient_admitted",
+      "victim": "INC-01-V4",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 23,
+      "event": "patient_admitted",
+      "victim": "INC-01-V6",
+      "triage": "red",
+      "hospital": "H2"
+    },
+    {
+      "min": 25,
+      "event": "incident_reported",
+      "incident": "INC-04",
+      "type": "Bus accident",
+      "victims": [
+        "red",
+        "red",
+        "yellow",
+        "yellow",
+        "green"
+      ]
+    },
+    {
+      "min": 25,
+      "event": "incident_reported",
+      "incident": "INC-05",
+      "type": "Building fire",
+      "victims": [
+        "red",
+        "red",
+        "red",
+        "yellow"
+      ]
+    },
+    {
+      "min": 25,
+      "event": "patient_admitted",
+      "victim": "INC-02-V1",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 25,
+      "event": "patient_admitted",
+      "victim": "INC-02-V4",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 25,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "RESCUE-1",
+      "incident": "INC-04",
+      "eta": 26.4
+    },
+    {
+      "min": 26,
+      "event": "team_on_scene",
+      "team": "FIRE-1",
+      "incident": "INC-03",
+      "greens_treated": 0
+    },
+    {
+      "min": 26,
+      "event": "ambulance_free",
+      "amb": "AMB-1"
+    },
+    {
+      "min": 26,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-1",
+      "incident": "INC-05",
+      "victims": [
+        "INC-05-V1",
+        "INC-05-V2"
+      ],
+      "hospital": "H1",
+      "eta_scene": 34.8,
+      "eta_hospital": 44.5
+    },
+    {
+      "min": 27,
+      "event": "patient_admitted",
+      "victim": "INC-01-V1",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 27,
+      "event": "patient_admitted",
+      "victim": "INC-01-V3",
+      "triage": "yellow",
+      "hospital": "H2"
+    },
+    {
+      "min": 27,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-2",
+      "incident": "INC-02"
+    },
+    {
+      "min": 27,
+      "event": "team_on_scene",
+      "team": "RESCUE-1",
+      "incident": "INC-04",
+      "greens_treated": 1
+    },
+    {
+      "min": 28,
+      "event": "incident_reported",
+      "incident": "INC-06",
+      "type": "Bus accident",
+      "victims": [
+        "red",
+        "green",
+        "yellow",
+        "yellow",
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "min": 28,
+      "event": "ambulance_free",
+      "amb": "AMB-5"
+    },
+    {
+      "min": 28,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-5",
+      "incident": "INC-06",
+      "victims": [
+        "INC-06-V1",
+        "INC-06-V6"
+      ],
+      "hospital": "H3",
+      "eta_scene": 36.7,
+      "eta_hospital": 53.7
+    },
+    {
+      "min": 30,
+      "event": "ambulance_free",
+      "amb": "AMB-4"
+    },
+    {
+      "min": 30,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-4",
+      "incident": "INC-05",
+      "victims": [
+        "INC-05-V3",
+        "INC-05-V4"
+      ],
+      "hospital": "H1",
+      "eta_scene": 33.7,
+      "eta_hospital": 43.4
+    },
+    {
+      "min": 31,
+      "event": "incident_reported",
+      "incident": "INC-07",
+      "type": "Multi-car crash",
+      "victims": [
+        "green",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "min": 32,
+      "event": "incident_reported",
+      "incident": "INC-08",
+      "type": "Bus accident",
+      "victims": [
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "min": 32,
+      "event": "ambulance_free",
+      "amb": "AMB-3"
+    },
+    {
+      "min": 32,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-3",
+      "incident": "INC-08",
+      "victims": [
+        "INC-08-V2",
+        "INC-08-V3"
+      ],
+      "hospital": "H3",
+      "eta_scene": 41.4,
+      "eta_hospital": 53.7
+    },
+    {
+      "min": 33,
+      "event": "incident_reported",
+      "incident": "INC-09",
+      "type": "Gas explosion",
+      "victims": [
+        "red"
+      ]
+    },
+    {
+      "min": 34,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-4",
+      "incident": "INC-05"
+    },
+    {
+      "min": 35,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-05"
+    },
+    {
+      "min": 37,
+      "event": "incident_reported",
+      "incident": "INC-10",
+      "type": "Building fire",
+      "victims": [
+        "green",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "min": 37,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-06"
+    },
+    {
+      "min": 37,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "FIRE-2",
+      "incident": "INC-10",
+      "eta": 54.0
+    },
+    {
+      "min": 42,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-08"
+    },
+    {
+      "min": 43,
+      "event": "patient_admitted",
+      "victim": "INC-02-V5",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 43,
+      "event": "patient_admitted",
+      "victim": "INC-02-V6",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 44,
+      "event": "patient_admitted",
+      "victim": "INC-05-V3",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 44,
+      "event": "patient_admitted",
+      "victim": "INC-05-V4",
+      "triage": "yellow",
+      "hospital": "H1"
+    },
+    {
+      "min": 45,
+      "event": "patient_admitted",
+      "victim": "INC-05-V1",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 45,
+      "event": "patient_admitted",
+      "victim": "INC-05-V2",
+      "triage": "red",
+      "hospital": "H1"
+    },
+    {
+      "min": 46,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "FIRE-1",
+      "incident": "INC-09",
+      "eta": 66.5
+    },
+    {
+      "min": 47,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "RESCUE-1",
+      "incident": "INC-06",
+      "eta": 61.8
+    },
+    {
+      "min": 48,
+      "event": "incident_reported",
+      "incident": "INC-11",
+      "type": "Multi-car crash",
+      "victims": [
+        "red",
+        "yellow",
+        "yellow",
+        "yellow",
+        "green",
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "min": 48,
+      "event": "ambulance_free",
+      "amb": "AMB-2"
+    },
+    {
+      "min": 48,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-2",
+      "incident": "INC-11",
+      "victims": [
+        "INC-11-V1",
+        "INC-11-V8"
+      ],
+      "hospital": "H3",
+      "eta_scene": 56.6,
+      "eta_hospital": 71.2
+    },
+    {
+      "min": 49,
+      "event": "ambulance_free",
+      "amb": "AMB-4"
+    },
+    {
+      "min": 50,
+      "event": "ambulance_free",
+      "amb": "AMB-1"
+    },
+    {
+      "min": 50,
+      "event": "staff_transferred",
+      "by": "agents",
+      "staff": "H1-D2",
+      "role": "doctor",
+      "from_hospital": "H1",
+      "to_hospital": "H3",
+      "ready_at": 62
+    },
+    {
+      "min": 50,
+      "event": "staff_transferred",
+      "by": "agents",
+      "staff": "H2-N2",
+      "role": "nurse",
+      "from_hospital": "H2",
+      "to_hospital": "H3",
+      "ready_at": 60
+    },
+    {
+      "min": 50,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-1",
+      "incident": "INC-09",
+      "victims": [
+        "INC-09-V1"
+      ],
+      "hospital": "H3",
+      "eta_scene": 65.7,
+      "eta_hospital": 78.4
+    },
+    {
+      "min": 50,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-4",
+      "incident": "INC-10",
+      "victims": [
+        "INC-10-V2",
+        "INC-10-V4"
+      ],
+      "hospital": "H3",
+      "eta_scene": 64.3,
+      "eta_hospital": 81.1
+    },
+    {
+      "min": 54,
+      "event": "incident_reported",
+      "incident": "INC-12",
+      "type": "Fall from scaffolding",
+      "victims": [
+        "red",
+        "yellow",
+        "red",
+        "red",
+        "yellow"
+      ]
+    },
+    {
+      "min": 54,
+      "event": "patient_admitted",
+      "victim": "INC-06-V1",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 54,
+      "event": "patient_admitted",
+      "victim": "INC-06-V6",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 54,
+      "event": "patient_admitted",
+      "victim": "INC-08-V2",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 54,
+      "event": "patient_admitted",
+      "victim": "INC-08-V3",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 54,
+      "event": "team_on_scene",
+      "team": "FIRE-2",
+      "incident": "INC-10",
+      "greens_treated": 2
+    },
+    {
+      "min": 54,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "MED-1",
+      "incident": "INC-12",
+      "eta": 59.4
+    },
+    {
+      "min": 57,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-2",
+      "incident": "INC-11"
+    },
+    {
+      "min": 59,
+      "event": "ambulance_free",
+      "amb": "AMB-5"
+    },
+    {
+      "min": 59,
+      "event": "ambulance_free",
+      "amb": "AMB-3"
+    },
+    {
+      "min": 60,
+      "event": "team_on_scene",
+      "team": "MED-1",
+      "incident": "INC-12",
+      "greens_treated": 0
+    },
+    {
+      "min": 62,
+      "event": "team_on_scene",
+      "team": "RESCUE-1",
+      "incident": "INC-06",
+      "greens_treated": 1
+    },
+    {
+      "min": 62,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-3",
+      "incident": "INC-12",
+      "victims": [
+        "INC-12-V1",
+        "INC-12-V3"
+      ],
+      "hospital": "H3",
+      "eta_scene": 68.5,
+      "eta_hospital": 78.0
+    },
+    {
+      "min": 62,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-5",
+      "incident": "INC-04",
+      "victims": [
+        "INC-04-V1",
+        "INC-04-V2"
+      ],
+      "hospital": "H3",
+      "eta_scene": 70.2,
+      "eta_hospital": 81.4
+    },
+    {
+      "min": 65,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-4",
+      "incident": "INC-10"
+    },
+    {
+      "min": 66,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-1",
+      "incident": "INC-09"
+    },
+    {
+      "min": 67,
+      "event": "team_on_scene",
+      "team": "FIRE-1",
+      "incident": "INC-09",
+      "greens_treated": 0
+    },
+    {
+      "min": 69,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-12"
+    },
+    {
+      "min": 71,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-5",
+      "incident": "INC-04"
+    },
+    {
+      "min": 72,
+      "event": "patient_admitted",
+      "victim": "INC-11-V1",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 72,
+      "event": "patient_admitted",
+      "victim": "INC-11-V8",
+      "triage": "red",
+      "hospital": "H3"
+    },
+    {
+      "min": 77,
+      "event": "ambulance_free",
+      "amb": "AMB-2"
+    },
+    {
+      "min": 78,
+      "event": "er_overflow",
+      "victim": "INC-12-V1",
+      "hospital": "H3"
+    },
+    {
+      "min": 78,
+      "event": "er_overflow",
+      "victim": "INC-12-V3",
+      "hospital": "H3"
+    },
+    {
+      "min": 79,
+      "event": "er_overflow",
+      "victim": "INC-09-V1",
+      "hospital": "H3"
+    },
+    {
+      "min": 79,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "FIRE-2",
+      "incident": "INC-10",
+      "eta": 79.0
+    },
+    {
+      "min": 80,
+      "event": "team_on_scene",
+      "team": "FIRE-2",
+      "incident": "INC-10",
+      "greens_treated": 0
+    },
+    {
+      "min": 82,
+      "event": "er_overflow",
+      "victim": "INC-10-V2",
+      "hospital": "H3"
+    },
+    {
+      "min": 82,
+      "event": "er_overflow",
+      "victim": "INC-10-V4",
+      "hospital": "H3"
+    },
+    {
+      "min": 82,
+      "event": "er_overflow",
+      "victim": "INC-04-V1",
+      "hospital": "H3"
+    },
+    {
+      "min": 82,
+      "event": "er_overflow",
+      "victim": "INC-04-V2",
+      "hospital": "H3"
+    },
+    {
+      "min": 82,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "RESCUE-1",
+      "incident": "INC-11",
+      "eta": 96.0
+    },
+    {
+      "min": 83,
+      "event": "ambulance_free",
+      "amb": "AMB-3"
+    },
+    {
+      "min": 83,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-3",
+      "incident": "INC-01",
+      "victims": [
+        "INC-01-V5"
+      ],
+      "hospital": "H2",
+      "eta_scene": 86.1,
+      "eta_hospital": 94.4
+    },
+    {
+      "min": 84,
+      "event": "ambulance_free",
+      "amb": "AMB-1"
+    },
+    {
+      "min": 84,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-2",
+      "incident": "INC-11",
+      "victims": [
+        "INC-11-V2",
+        "INC-11-V3"
+      ],
+      "hospital": "H2",
+      "eta_scene": 92.6,
+      "eta_hospital": 105.5
+    },
+    {
+      "min": 87,
+      "event": "ambulance_free",
+      "amb": "AMB-4"
+    },
+    {
+      "min": 87,
+      "event": "ambulance_free",
+      "amb": "AMB-5"
+    },
+    {
+      "min": 87,
+      "event": "ambulance_on_scene",
+      "amb": "AMB-3",
+      "incident": "INC-01"
+    },
+    {
+      "min": 87,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "FIRE-1",
+      "incident": "INC-08",
+      "eta": 87.5
+    },
+    {
+      "min": 87,
+      "event": "team_dispatched",
+      "by": "agents",
+      "team": "MED-1",
+      "incident": "INC-07",
+      "eta": 87.7
+    },
+    {
+      "min": 87,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-4",
+      "incident": "INC-06",
+      "victims": [
+        "INC-06-V3",
+        "INC-06-V4"
+      ],
+      "hospital": "H2",
+      "eta_scene": 98.0,
+      "eta_hospital": 109.7
+    },
+    {
+      "min": 87,
+      "event": "ambulance_dispatched",
+      "by": "agents",
+      "amb": "AMB-5",
+      "incident": "INC-02",
+      "victims": [
+        "INC-02-V2",
+        "INC-02-V3"
+      ],
+      "hospital": "H2",
+      "eta_scene": 96.8,
+      "eta_hospital": 107.5
+    },
+    {
+      "min": 88,
+      "event": "team_on_scene",
+      "team": "FIRE-1",
+      "incident": "INC-08",
+      "greens_treated": 1
+    },
+    {
+      "min": 88,
+      "event": "team_on_scene",
+      "team": "MED-1",
+      "incident": "INC-07",
+      "greens_treated": 2
+    }
+  ],
+  "agent_messages": [
+    {
+      "min": 6,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-01",
+      "proposed_action": "priority 10: Three red trauma victims from a scaffolding fall need immediate medical/transport within the 60-minute window."
+    },
+    {
+      "min": 6,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-01",
+      "proposed_action": "send team MED-1"
+    },
+    {
+      "min": 6,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-01",
+      "proposed_action": "#0: AMB-1 takes ['INC-01-V2', 'INC-01-V4'] to H2 (Closest trauma hospital; carry 2 red victims)"
+    },
+    {
+      "min": 6,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-01",
+      "proposed_action": "#1: AMB-5 takes ['INC-01-V6'] to H2 (Closest trauma hospital; remaining red victim)"
+    },
+    {
+      "min": 6,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "ACCEPT",
+      "incident_id": "INC-01",
+      "proposed_action": "#0 accepted at H2"
+    },
+    {
+      "min": 6,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "ACCEPT",
+      "incident_id": "INC-01",
+      "proposed_action": "#1 accepted at H2"
+    },
+    {
+      "min": 7,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-01",
+      "proposed_action": "#0: AMB-3 takes ['INC-01-V1', 'INC-01-V3'] to H2 (Take 2 yellow trauma patients to BMC; keep ambulances available for red)"
+    },
+    {
+      "min": 7,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "ACCEPT",
+      "incident_id": "INC-01",
+      "proposed_action": "#0 accepted at H2"
+    },
+    {
+      "min": 13,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-02",
+      "proposed_action": "priority 10: Active building fire with four red (life\u2011threatening) victims and no team sent, needs immediate fire and burn specialty response."
+    },
+    {
+      "min": 13,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-02",
+      "proposed_action": "send team FIRE-2"
+    },
+    {
+      "min": 13,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-02",
+      "proposed_action": "#0: AMB-4 takes ['INC-02-V1', 'INC-02-V4'] to H1 (Closest ambulance; carry 2 red burns patients to H1 (burns))"
+    },
+    {
+      "min": 13,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-02",
+      "proposed_action": "#1: AMB-2 takes ['INC-02-V5', 'INC-02-V6'] to H1 (Only other ambulance; carry 2 red burns patients to H1)"
+    },
+    {
+      "min": 13,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "ACCEPT",
+      "incident_id": "INC-02",
+      "proposed_action": "#0 accepted at H1"
+    },
+    {
+      "min": 13,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "COUNTER",
+      "incident_id": "INC-02",
+      "proposed_action": "#1: H1 lacks capacity for both ambulances (total 4 red > 3); H3 can accept the 2 red patients (no burns specialty)., suggest H3"
+    },
+    {
+      "min": 13,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-02",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 13,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-02",
+      "proposed_action": "#1: go to H3 (H1 would be over capacity if both sent; redirect AMB-2 to H3 so red patients are not held.)"
+    },
+    {
+      "min": 18,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-03",
+      "proposed_action": "priority 8: Active building fire with two yellow (urgent) victims and no fire team sent yet."
+    },
+    {
+      "min": 18,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-03",
+      "proposed_action": "send team FIRE-1"
+    },
+    {
+      "min": 25,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-04",
+      "proposed_action": "priority 8: Bus accident with two red victims and multiple yellows needing trauma/rescue response immediately."
+    },
+    {
+      "min": 25,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-05",
+      "proposed_action": "priority 10: Building fire with three red victims requiring highest-priority burn/fire response and rapid transport."
+    },
+    {
+      "min": 25,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-04",
+      "proposed_action": "send team RESCUE-1"
+    },
+    {
+      "min": 26,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-05",
+      "proposed_action": "#0: AMB-1 takes ['INC-05-V1', 'INC-05-V2'] to H1 (Two red burn victims \u2014 nearest burn/burn center)"
+    },
+    {
+      "min": 26,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "ACCEPT",
+      "incident_id": "INC-05",
+      "proposed_action": "#0 accepted at H1"
+    },
+    {
+      "min": 28,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-06",
+      "proposed_action": "priority 10: Bus accident with two red (life\u2011threatening) victims needing trauma/rescue and must reach hospital within 60 minutes."
+    },
+    {
+      "min": 28,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-06",
+      "proposed_action": "#0: AMB-5 takes ['INC-06-V1', 'INC-06-V6'] to H1 (Two red trauma victims \u2014 nearest MGH)"
+    },
+    {
+      "min": 28,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "COUNTER",
+      "incident_id": "INC-06",
+      "proposed_action": "#0: H1 only has capacity for 1 red (3 beds - 2 en route); H3 can accept 2 red patients (sufficient red and total capacity)., suggest H3"
+    },
+    {
+      "min": 28,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-06",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 28,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-06",
+      "proposed_action": "#0: go to H3 (H1 only has room for 1 red but AMB-5 has 2; H3 can accept both now.)"
+    },
+    {
+      "min": 30,
+      "sender": "Hospital Coordination",
+      "recipient": "Resource Allocation",
+      "msg_type": "PROPOSE",
+      "incident_id": "-",
+      "proposed_action": "move H3-D1 from H3 to H1 (H1 has no red-room capacity now or in 30 minutes; prefer moving a doctor to increase red-patient throughput.)"
+    },
+    {
+      "min": 30,
+      "sender": "Hospital Coordination",
+      "recipient": "Resource Allocation",
+      "msg_type": "PROPOSE",
+      "incident_id": "-",
+      "proposed_action": "move H3-N2 from H3 to H1 (H1 lacks nursing capacity for incoming red patients in 30 minutes; add one movable nurse to cover beds.)"
+    },
+    {
+      "min": 30,
+      "sender": "Resource Allocation",
+      "recipient": "Hospital Coordination",
+      "msg_type": "REJECT",
+      "incident_id": "-",
+      "proposed_action": "keep H3-D1 at H3 (H1 has zero red-room capacity now and in 30 min, so moving a doctor won\u2019t increase throughput but will reduce H3\u2019s already-high red coverage.)"
+    },
+    {
+      "min": 30,
+      "sender": "Resource Allocation",
+      "recipient": "Hospital Coordination",
+      "msg_type": "REJECT",
+      "incident_id": "-",
+      "proposed_action": "keep H3-N2 at H3 (H1 also has no red beds in 30 min, so adding a nurse won\u2019t help incoming red patients and would weaken H3\u2019s nursing capacity.)"
+    },
+    {
+      "min": 30,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-05",
+      "proposed_action": "#0: AMB-4 takes ['INC-05-V3', 'INC-05-V4'] to H1 (Serve red (plus fill second spot); nearest burns-capable hospital)"
+    },
+    {
+      "min": 30,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-05",
+      "proposed_action": "#0: No hospital can accept both patients (H1 has no capacity; others lack burns specialty or overall capacity)."
+    },
+    {
+      "min": 30,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-05",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 30,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-05",
+      "proposed_action": "#0: go to H1 (H1 has burns specialty and sufficient red+yellow capacity now (closest appropriate option).)"
+    },
+    {
+      "min": 31,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-07",
+      "proposed_action": "priority 5: Multi-car crash with one waiting yellow (trauma) and rescue needed but just reported so moderate urgency."
+    },
+    {
+      "min": 32,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-08",
+      "proposed_action": "priority 10: Two red (life-threatening) victims with trauma needs and no rescue team sent, must reach hospital within 60 minutes."
+    },
+    {
+      "min": 32,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-08",
+      "proposed_action": "#0: AMB-3 takes ['INC-08-V2', 'INC-08-V3'] to H2 (Closest ambulance to highest-priority red incident; carries 2 red victims to BMC (trauma).)"
+    },
+    {
+      "min": 32,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-08",
+      "proposed_action": "#0: No hospital has capacity for two red (trauma) patients now or in 30 min."
+    },
+    {
+      "min": 32,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-08",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 32,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-08",
+      "proposed_action": "#0: go to H3 (H2 lacks two red slots; H3 has capacity now and is closer (6.3 min) \u2014 send both to H3.)"
+    },
+    {
+      "min": 33,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-09",
+      "proposed_action": "priority 10: Gas explosion with at least one red (life-threatening burn) and no team sent\u2014requires immediate response."
+    },
+    {
+      "min": 37,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-10",
+      "proposed_action": "priority 10: Active building fire with two red (life\u2011threat) victims and no team sent, needing urgent burn care and transport within 60 minutes."
+    },
+    {
+      "min": 37,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-10",
+      "proposed_action": "send team FIRE-2"
+    },
+    {
+      "min": 46,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-09",
+      "proposed_action": "send team FIRE-1"
+    },
+    {
+      "min": 47,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-06",
+      "proposed_action": "send team RESCUE-1"
+    },
+    {
+      "min": 48,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-11",
+      "proposed_action": "priority 10: Multi-car crash with two red victims and no rescue team sent \u2014 immediate trauma transport required."
+    },
+    {
+      "min": 48,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-11",
+      "proposed_action": "#0: AMB-2 takes ['INC-11-V1', 'INC-11-V8'] to H2 (Two red victims \u2014 closest trauma hospital)"
+    },
+    {
+      "min": 48,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-11",
+      "proposed_action": "#0: No hospital has available red trauma capacity for two patients now (all capacities = 0)."
+    },
+    {
+      "min": 48,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-11",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 48,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-11",
+      "proposed_action": "#0: go to H3 (H2 only has capacity for 1 red; H3 has room for both red patients (can accept trauma if needed) and is available now.)"
+    },
+    {
+      "min": 49,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-04",
+      "proposed_action": "#0: AMB-4 takes ['INC-04-V1', 'INC-04-V2'] to H2 (Nearest ambulance to a red-flagged incident; trauma -> BMC (closest trauma).)"
+    },
+    {
+      "min": 49,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-04",
+      "proposed_action": "#0: No hospital has available red capacity (considering staff loss and ambulances already en route)."
+    },
+    {
+      "min": 49,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-04",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 49,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-04",
+      "proposed_action": "#0: hold for now (No single hospital has capacity for two red (trauma) patients now\u2014cannot accept both at H2.)"
+    },
+    {
+      "min": 50,
+      "sender": "Hospital Coordination",
+      "recipient": "Resource Allocation",
+      "msg_type": "PROPOSE",
+      "incident_id": "-",
+      "proposed_action": "move H1-D2 from H1 to H3 (H3 will have no red-room capacity in 30 minutes (patients on the way); prefer moving a doctor to increase critical care coverage.)"
+    },
+    {
+      "min": 50,
+      "sender": "Hospital Coordination",
+      "recipient": "Resource Allocation",
+      "msg_type": "PROPOSE",
+      "incident_id": "-",
+      "proposed_action": "move H2-N2 from H2 to H3 (H3 will have no red-room capacity in 30 minutes (patients on the way); need additional nursing support to handle incoming red patients.)"
+    },
+    {
+      "min": 50,
+      "sender": "Resource Allocation",
+      "recipient": "Hospital Coordination",
+      "msg_type": "ACCEPT",
+      "incident_id": "-",
+      "proposed_action": "H1-D2 moves H1 -> H3, ready at minute 62"
+    },
+    {
+      "min": 50,
+      "sender": "Resource Allocation",
+      "recipient": "Hospital Coordination",
+      "msg_type": "ACCEPT",
+      "incident_id": "-",
+      "proposed_action": "H2-N2 moves H2 -> H3, ready at minute 60"
+    },
+    {
+      "min": 50,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-09",
+      "proposed_action": "#0: AMB-1 takes ['INC-09-V1'] to H1 (red burns \u2014 nearest burn center)"
+    },
+    {
+      "min": 50,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-10",
+      "proposed_action": "#1: AMB-4 takes ['INC-10-V2', 'INC-10-V4'] to H1 (two reds \u2014 burns to burn center)"
+    },
+    {
+      "min": 50,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-09",
+      "proposed_action": "#0: No available red capacity at any hospital"
+    },
+    {
+      "min": 50,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-10",
+      "proposed_action": "#1: No available red capacity at any hospital"
+    },
+    {
+      "min": 50,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-09",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 50,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-10",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 50,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-09",
+      "proposed_action": "#0: go to H3 (H3 has available red capacity and is the closest hospital that can accept now; do not hold the burn patient despite lack of burns specialty.)"
+    },
+    {
+      "min": 50,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-10",
+      "proposed_action": "#1: go to H3 (AMB-4 has two red patients; only H3 has room for both now, so approve there to avoid delay despite no burns specialty.)"
+    },
+    {
+      "min": 54,
+      "sender": "Incident Assessment",
+      "recipient": "Dispatch",
+      "msg_type": "PRIORITY",
+      "incident_id": "INC-12",
+      "proposed_action": "priority 10: Three red trauma victims from a scaffolding fall need urgent hospital transport within the next hour."
+    },
+    {
+      "min": 54,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "send team MED-1"
+    },
+    {
+      "min": 59,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-3 takes ['INC-12-V1', 'INC-12-V3'] to H1 (trauma care, closest trauma center)"
+    },
+    {
+      "min": 59,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: AMB-5 takes ['INC-04-V1', 'INC-04-V2'] to H2 (trauma care, nearest trauma hospital)"
+    },
+    {
+      "min": 59,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red (trauma) capacity now or in 30 min."
+    },
+    {
+      "min": 59,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: No hospital has available red (trauma) capacity now or in 30 min."
+    },
+    {
+      "min": 59,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 59,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 59,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No trauma (red) capacity available now or in 30 min to accept two red patients.)"
+    },
+    {
+      "min": 59,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: hold for now (Only one trauma (red) bed available (H2); no hospital can take two red trauma patients now.)"
+    },
+    {
+      "min": 60,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-3 takes ['INC-12-V1', 'INC-12-V3'] to H1 (Pick 2 red trauma pts to trauma center (H1))"
+    },
+    {
+      "min": 60,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: AMB-5 takes ['INC-04-V1', 'INC-04-V2'] to H2 (Take 2 red trauma pts to nearest trauma center (H2))"
+    },
+    {
+      "min": 60,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No available red capacity at any hospital"
+    },
+    {
+      "min": 60,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: No available red capacity at any hospital"
+    },
+    {
+      "min": 60,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 60,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 60,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red capacity or will have it in 30 minutes; must hold ambulance.)"
+    },
+    {
+      "min": 60,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: hold for now (No hospital has available red capacity or will have it in 30 minutes; must hold ambulance.)"
+    },
+    {
+      "min": 61,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-3 takes ['INC-12-V1', 'INC-12-V3'] to H1 (Closest hospital with trauma specialty)"
+    },
+    {
+      "min": 61,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: AMB-5 takes ['INC-04-V1', 'INC-04-V2'] to H2 (Nearest trauma-capable hospital)"
+    },
+    {
+      "min": 61,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red capacity for trauma patients now"
+    },
+    {
+      "min": 61,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: No hospital has available red capacity for trauma patients now"
+    },
+    {
+      "min": 61,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 61,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 61,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red trauma capacity now)"
+    },
+    {
+      "min": 61,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: hold for now (No hospital has available red trauma capacity now)"
+    },
+    {
+      "min": 62,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-3 takes ['INC-12-V1', 'INC-12-V3'] to H3 (Nearest trauma hospital for red patients)"
+    },
+    {
+      "min": 62,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: AMB-5 takes ['INC-04-V1', 'INC-04-V2'] to H2 (Closest trauma-capable hospital for reds)"
+    },
+    {
+      "min": 62,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red capacity (all effective red rooms = 0)."
+    },
+    {
+      "min": 62,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: No hospital has available red capacity (all effective red rooms = 0)."
+    },
+    {
+      "min": 62,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 62,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-04",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 62,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: go to H3 (H3 has 2 red beds available now \u2014 send immediately despite not being trauma specialty to avoid delay.)"
+    },
+    {
+      "min": 62,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-04",
+      "proposed_action": "#1: go to H3 (No red capacity at H2; H3 has 2 red beds available now and can accept the patients.)"
+    },
+    {
+      "min": 77,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Transport red + 1 yellow to trauma center (closest trauma))"
+    },
+    {
+      "min": 77,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red capacity for trauma (all have 0 red rooms)."
+    },
+    {
+      "min": 77,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 77,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital currently has any available red capacity for trauma patients; cannot send AMB-2 now.)"
+    },
+    {
+      "min": 78,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Take red + one yellow to trauma-capable MGH (closest trauma).)"
+    },
+    {
+      "min": 78,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red capacity for trauma patients"
+    },
+    {
+      "min": 78,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 78,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital currently has available red capacity for trauma patients; hold ambulance.)"
+    },
+    {
+      "min": 79,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-10",
+      "proposed_action": "send team FIRE-2"
+    },
+    {
+      "min": 79,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Take red (and one yellow) from INC-12 to trauma-capable H1 ASAP)"
+    },
+    {
+      "min": 79,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red (trauma) capacity"
+    },
+    {
+      "min": 79,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 79,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital currently has available red (trauma) capacity \u2014 hold ambulance until capacity opens.)"
+    },
+    {
+      "min": 80,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Move red (plus one yellow) to trauma center)"
+    },
+    {
+      "min": 80,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red capacity for trauma patients"
+    },
+    {
+      "min": 80,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 80,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red capacity for trauma patients now or in 30 minutes; must hold ambulance.)"
+    },
+    {
+      "min": 81,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (One red + one yellow from trauma incident; send to nearest trauma center (H1))"
+    },
+    {
+      "min": 81,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital with trauma capacity for a red patient (all have zero red capacity)"
+    },
+    {
+      "min": 81,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 81,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red (trauma) capacity now; hold ambulance until capacity opens.)"
+    },
+    {
+      "min": 82,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-11",
+      "proposed_action": "send team RESCUE-1"
+    },
+    {
+      "min": 82,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Carry 1 red + 1 yellow, trauma \u2014 send to H1 (trauma/burns, nearest trauma))"
+    },
+    {
+      "min": 82,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red capacity for trauma patients"
+    },
+    {
+      "min": 82,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 82,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red capacity for trauma patients now.)"
+    },
+    {
+      "min": 83,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-2 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Transport red + 1 yellow to trauma-capable MGH (closest trauma).)"
+    },
+    {
+      "min": 83,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-01",
+      "proposed_action": "#1: AMB-3 takes ['INC-01-V5'] to H2 (Closest ambulance to priority-10 trauma case; send yellow to nearest trauma BMC.)"
+    },
+    {
+      "min": 83,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red or yellow capacity now or in 30 min"
+    },
+    {
+      "min": 83,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-01",
+      "proposed_action": "#1: No hospital has available yellow capacity now or in 30 min"
+    },
+    {
+      "min": 83,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 83,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-01",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 83,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No trauma-capable hospital has red capacity now or in 30 min; must hold ambulance for red patient.)"
+    },
+    {
+      "min": 83,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-01",
+      "proposed_action": "#1: go to H2 (H2 is trauma-capable and has yellow capacity now (9 beds) and short transport time.)"
+    },
+    {
+      "min": 84,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Red + additional victim; trauma specialty (H1))"
+    },
+    {
+      "min": 84,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-11",
+      "proposed_action": "#1: AMB-2 takes ['INC-11-V2', 'INC-11-V3'] to H2 (High-priority trauma victims; nearest trauma hospital (H2))"
+    },
+    {
+      "min": 84,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available red or total capacity now"
+    },
+    {
+      "min": 84,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-11",
+      "proposed_action": "#1: No hospital has available capacity for red or yellow now"
+    },
+    {
+      "min": 84,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 84,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-11",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 84,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital currently has room for a red patient (H1/H2/H3 all report 0 red capacity). Hold ambulance.)"
+    },
+    {
+      "min": 84,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-11",
+      "proposed_action": "#1: go to H2 (H2 has capacity for yellow patients now (9 beds) and trauma specialty; send there.)"
+    },
+    {
+      "min": 85,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Transport red (plus one yellow) to trauma-capable H1 \u2014 fastest trauma option.)"
+    },
+    {
+      "min": 85,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has capacity for red or total patients (all hospitals show 0 usable rooms)."
+    },
+    {
+      "min": 85,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 85,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has capacity for red patients now (no usable red rooms at any hospital).)"
+    },
+    {
+      "min": 86,
+      "sender": "Engine",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "",
+      "proposed_action": "invalid proposal for : ambulance not free"
+    },
+    {
+      "min": 86,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Move red (plus 1 yellow) to trauma center \u2014 closest trauma hospital)"
+    },
+    {
+      "min": 86,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has available capacity for these patients (all effective rooms = 0)."
+    },
+    {
+      "min": 86,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 86,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has an available red (trauma) bed now \u2014 must hold ambulance until a red bed opens.)"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-08",
+      "proposed_action": "send team FIRE-1"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Coordinator",
+      "msg_type": "DECISION",
+      "incident_id": "INC-07",
+      "proposed_action": "send team MED-1"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Take red + 1 yellow to trauma-capable MGH (closest trauma hospital))"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-06",
+      "proposed_action": "#1: AMB-4 takes ['INC-06-V3', 'INC-06-V4'] to H1 (Serve priority-10 trauma yellows to nearest trauma hospital)"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-02",
+      "proposed_action": "#2: AMB-5 takes ['INC-02-V2', 'INC-02-V3'] to H1 (Send burns yellows to MGH (closest with burns specialty))"
+    },
+    {
+      "min": 87,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No available red or yellow capacity at any hospital (staff leaving reduces rooms to 0)."
+    },
+    {
+      "min": 87,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-06",
+      "proposed_action": "#1: No available red or yellow capacity at any hospital (staff leaving reduces rooms to 0)."
+    },
+    {
+      "min": 87,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-02",
+      "proposed_action": "#2: No available red or yellow capacity at any hospital (staff leaving reduces rooms to 0)."
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-06",
+      "proposed_action": "#1 needs a decision"
+    },
+    {
+      "min": 87,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-02",
+      "proposed_action": "#2 needs a decision"
+    },
+    {
+      "min": 87,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red capacity now \u2014 must hold ambulance for red patient.)"
+    },
+    {
+      "min": 87,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-06",
+      "proposed_action": "#1: go to H2 (H1 is full; H2 has trauma specialty and 9 yellow beds available \u2014 send there.)"
+    },
+    {
+      "min": 87,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-02",
+      "proposed_action": "#2: go to H2 (H1 (burns) has no beds; H2 has yellow capacity \u2014 better to send now (specialty mismatch acceptable) than hold.)"
+    },
+    {
+      "min": 88,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Transport red victim (plus one yellow) to trauma-capable H1 (closest trauma))"
+    },
+    {
+      "min": 88,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has red capacity for trauma (all have 0 available)."
+    },
+    {
+      "min": 88,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 88,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital currently has red capacity for trauma \u2014 must hold ambulance until capacity opens.)"
+    },
+    {
+      "min": 89,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Move red patient plus one yellow to trauma-capable H1 (closest with trauma))"
+    },
+    {
+      "min": 89,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: No hospital has capacity for an additional red (trauma) patient"
+    },
+    {
+      "min": 89,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 89,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital currently has capacity for an additional red (trauma) patient; hold ambulance.)"
+    },
+    {
+      "min": 90,
+      "sender": "Dispatch",
+      "recipient": "Hospital Coordination",
+      "msg_type": "PROPOSE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: AMB-1 takes ['INC-12-V4', 'INC-12-V2'] to H1 (Move red victim (plus 1 yellow) to trauma-capable H1; closest free ambulance)"
+    },
+    {
+      "min": 90,
+      "sender": "Hospital Coordination",
+      "recipient": "Dispatch",
+      "msg_type": "REJECT",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: All hospitals have no available red or yellow capacity now or in 30 min."
+    },
+    {
+      "min": 90,
+      "sender": "Dispatch",
+      "recipient": "Resource Allocation",
+      "msg_type": "ESCALATE",
+      "incident_id": "INC-12",
+      "proposed_action": "#0 needs a decision"
+    },
+    {
+      "min": 90,
+      "sender": "Resource Allocation",
+      "recipient": "Dispatch",
+      "msg_type": "DECISION",
+      "incident_id": "INC-12",
+      "proposed_action": "#0: hold for now (No hospital has available red or yellow capacity now or in 30 min; hold ambulance.)"
+    }
+  ],
+  "more_seeds": {
+    "21": {
+      "baseline": {
+        "avg_response_min": 20.5,
+        "incidents_never_reached": 0,
+        "victims_served": 46,
+        "victims_total": 58,
+        "critical_saved_in_time": 17,
+        "critical_total": 23,
+        "unserved_critical": 5,
+        "er_overflow": 0,
+        "diversions": 7,
+        "specialty_match_pct": 51.7,
+        "ambulance_utilization_pct": 97.3
+      },
+      "agents": {
+        "avg_response_min": 13.8,
+        "incidents_never_reached": 0,
+        "victims_served": 47,
+        "victims_total": 58,
+        "critical_saved_in_time": 20,
+        "critical_total": 23,
+        "unserved_critical": 0,
+        "er_overflow": 2,
+        "diversions": 6,
+        "specialty_match_pct": 51.9,
+        "ambulance_utilization_pct": 89.1,
+        "conflicts_negotiated": 17,
+        "contested_rounds": 19,
+        "staff_transfers": 2,
+        "agent_fallbacks": 0,
+        "invalid_proposals": 0
+      }
+    },
+    "22": {
+      "baseline": {
+        "avg_response_min": 14.9,
+        "incidents_never_reached": 2,
+        "victims_served": 52,
+        "victims_total": 60,
+        "critical_saved_in_time": 11,
+        "critical_total": 11,
+        "unserved_critical": 0,
+        "er_overflow": 2,
+        "diversions": 5,
+        "specialty_match_pct": 64.5,
+        "ambulance_utilization_pct": 90.4
+      },
+      "agents": {
+        "avg_response_min": 21.4,
+        "incidents_never_reached": 0,
+        "victims_served": 49,
+        "victims_total": 60,
+        "critical_saved_in_time": 10,
+        "critical_total": 11,
+        "unserved_critical": 1,
+        "er_overflow": 2,
+        "diversions": 0,
+        "specialty_match_pct": 91.3,
+        "ambulance_utilization_pct": 78.2,
+        "conflicts_negotiated": 23,
+        "contested_rounds": 6,
+        "staff_transfers": 1,
+        "agent_fallbacks": 0,
+        "invalid_proposals": 0
+      }
+    },
+    "23": {
+      "baseline": {
+        "avg_response_min": 16.0,
+        "incidents_never_reached": 1,
+        "victims_served": 27,
+        "victims_total": 42,
+        "critical_saved_in_time": 10,
+        "critical_total": 15,
+        "unserved_critical": 5,
+        "er_overflow": 0,
+        "diversions": 5,
+        "specialty_match_pct": 66.7,
+        "ambulance_utilization_pct": 73.6
+      },
+      "agents": {
+        "avg_response_min": 11.4,
+        "incidents_never_reached": 1,
+        "victims_served": 26,
+        "victims_total": 42,
+        "critical_saved_in_time": 14,
+        "critical_total": 15,
+        "unserved_critical": 1,
+        "er_overflow": 2,
+        "diversions": 10,
+        "specialty_match_pct": 70.0,
+        "ambulance_utilization_pct": 69.3,
+        "conflicts_negotiated": 11,
+        "contested_rounds": 27,
+        "staff_transfers": 3,
+        "agent_fallbacks": 0,
+        "invalid_proposals": 0
+      }
+    }
+  }
+}
