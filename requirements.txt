@@ -1,0 +1,7 @@
+openai-agents
+numpy
+pandas
+faker
+plotly
+pydantic
+streamlit
